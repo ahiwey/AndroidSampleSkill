@@ -1,4 +1,4 @@
 interface:
   display_name: "禅道 Bug 修复"
   short_description: "修复禅道 Bug，默认静态与离屏验收，支持独立聊天并汇总结果"
-  default_prompt: "使用 $zentao-bug-fix 处理提供的禅道链接或编号，按请求范围修复，默认静态检查和已有 Paparazzi 验收后设为已确认、刷新核验并汇总结果；明确要求多任务时才新建独立聊天，设备操作须另有授权。"
+  default_prompt: "使用 $zentao-bug-fix 在内置浏览器打开禅道链接并按范围修复，明确指定时使用其他浏览器，通过静态和已有 Paparazzi 验收后按本次授权更新字段并刷新核验。"

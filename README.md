@@ -2,9 +2,14 @@
 
 面向 Android 工程与智能体协作流程的可复用 Codex Skills 集合。本仓库只收录由 [ahiwey](https://github.com/ahiwey) 编写和维护的 Skill，不包含本机 Codex 环境中安装的第三方 Skill。
 
-仓库维护版本 `0.1.3`（[VERSION](./VERSION)）。AndroidEasyRules 使用其独立版本号。
+仓库维护版本 `0.1.4`（[VERSION](./VERSION)）。AndroidEasyRules 使用其独立版本号。
 
 ## 版本记录
+
+### 0.1.4 — 2026-12-02
+
+- `zentao-bug-fix` 从内置浏览器打开禅道并区分标签页打开、页面读取和登录状态。明确指定浏览器时使用该入口。
+- 补齐资料缺失与产品预期冲突的处理，并按当前授权区分调整验收、跳过整条、写回被拦和设备断线续做。
 
 ### 0.1.3 — 2026-11-26
 
