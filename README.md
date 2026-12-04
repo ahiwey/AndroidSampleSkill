@@ -2,9 +2,14 @@
 
 面向 Android 工程与智能体协作流程的可复用 Codex Skills 集合。本仓库只收录由 [ahiwey](https://github.com/ahiwey) 编写和维护的 Skill，不包含本机 Codex 环境中安装的第三方 Skill。
 
-仓库维护版本 `0.1.3`（[VERSION](./VERSION)）。AndroidEasyRules 使用其独立版本号。
+仓库维护版本 `0.1.5`（[VERSION](./VERSION)）。AndroidEasyRules 使用其独立版本号。
 
 ## 版本记录
+
+### 0.1.5 — 2026-12-04
+
+- `lanhu-android-fast-workflow` 改为通过 Codex 内置浏览器读取目标画板及可见标注，移除蓝湖下载和本地设计导出包入口。
+- 增加画板版本、填充与图层透明度、长页背景和授权验收规则。已完成 Skill 自测、独立行为演练、浏览器实操及代表场景离屏对照。
 
 ### 0.1.3 — 2026-11-26
 
@@ -29,7 +34,7 @@
 | Skill | 主要功能 | 适用场景 | 详细说明 |
 | --- | --- | --- | --- |
 | `QRingSDkSampleSkill` (`qring-sdk-sample-skill`) | clean 后压缩固定八项 Sample 文件，导出中英文 PDF、收集 SDK AAR 并生成交付 ZIP；记忆输出目录。 | QRing Sample 对外打包、修改打包目录、版本回退和交付文件校验。 | [执行流程](./skills/qring-sdk-sample-skill/SKILL.md) |
-| `lanhu-android-fast-workflow` | 本地原图与 `xxhdpi` 切图优先，默认不调用 MCP，复用共用布局并完成主要交互、跳转和轻量验收。 | 几页 Android UI 快速实现、状态切换、缺页占位与单点精修。 | [打开文档](./skills/lanhu-android-fast-workflow/README.md) |
+| `lanhu-android-fast-workflow` | 用 Codex 内置浏览器直接读取蓝湖画板与标注，复用 Android 公共组件和项目资源，按授权验收。 | 几页 Android UI、主要交互与状态切换的快速实现和局部精修。 | [打开文档](./skills/lanhu-android-fast-workflow/README.md) |
 | `multilingual-faq-sync` | 将 FAQ 的增删改按英语结构坐标快速同步到默认 11 个语言 JSON，自动处理编号、占位符和一致性验证。 | `q_cn/q_en` 等 FAQ 多语言维护、批量新增、删除、更新与结构修复。 | [打开文档](./skills/multilingual-faq-sync/README.md) |
 | `android-string-resource-audit` | 审计、补齐并安全排序 Android 多语言 `strings.xml`，检查占位符、编码、乱码和键顺序。 | 缺失翻译、英文回退、批量同步 `values-*`、资源排序。 | [打开文档](./skills/android-string-resource-audit/README.md) |
 | `android-open-source-integration` | 规划并实施可追溯、可访问、可移除且符合许可证要求的 Android 开源代码集成。 | 集成 GitHub Android 项目、页面、资源、依赖或模块。 | [打开文档](./skills/android-open-source-integration/README.md) |

@@ -1,7 +1,7 @@
 param([string]$Python = "python", [switch]$ValidateSkill)
 $ErrorActionPreference = "Stop"
 $scriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
-foreach ($exe in @("node", "javac", "java", $Python)) {
+foreach ($exe in @("javac", "java", $Python)) {
     if (-not (Get-Command $exe -ErrorAction SilentlyContinue)) { throw "Missing test prerequisite: $exe" }
 }
 function Invoke-Checked([string]$Exe, [string[]]$Arguments) {
@@ -11,14 +11,9 @@ function Invoke-Checked([string]$Exe, [string[]]$Arguments) {
 if ($ValidateSkill) {
     Invoke-Checked $Python @((Join-Path $scriptRoot "validate_skill.py"))
 }
-Invoke-Checked "node" @("--check", (Join-Path $scriptRoot "lanhu_pull.mjs"))
-Invoke-Checked "node" @("--check", (Join-Path $scriptRoot "state_map.mjs"))
-Invoke-Checked "node" @((Join-Path $scriptRoot "lanhu_pull.mjs"), "--self-test")
-Invoke-Checked "node" @((Join-Path $scriptRoot "state_map.mjs"), "--self-test")
-Invoke-Checked $Python @((Join-Path $scriptRoot "local_assets.py"), "--self-test", "--work-dir", $scriptRoot)
 & (Join-Path $scriptRoot "visual_qa_router.ps1") -SelfTest
 Invoke-Checked $Python @("-B", "-X", "utf8", "-m", "unittest", "discover", "-s", (Join-Path $scriptRoot "../tests"), "-p", "test_*.py")
-& (Join-Path $scriptRoot "../tests/image_review_test.ps1") -WorkDirectory $scriptRoot
+& (Join-Path $scriptRoot "../tests/image_review_test.ps1") -WorkDirectory (Split-Path -Parent $scriptRoot)
 
 $testOutput = Join-Path $scriptRoot ("java-test-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $testOutput | Out-Null
