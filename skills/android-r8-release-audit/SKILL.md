@@ -1,6 +1,6 @@
 ---
 name: android-r8-release-audit
-description: Audit and, when authorized, enable or repair Android R8 optimization, obfuscation, code/resource shrinking and keep rules; inspect resolved consumer rules and release artifacts, and validate affected runtime paths on an authorized device. Use for R8/ProGuard, minify, missing classes, release-only reflection/serialization failures, release-size optimization, or a scoped safety check for new/changed serialization models, cache enums and reflection consumers. Pure UI styling does not trigger an App-wide audit or AGP upgrade.
+description: Audit or repair Android Release R8 and ProGuard rules, shrinking and Release-only failures. Use for scoped Release safety checks when changes affect an actual serialization, persistence or reflection contract. For the explicit request “全面审计”, assess effective rules, artifacts and historical-data compatibility before proposing changes.
 ---
 
 # Android R8 Release Audit
@@ -15,18 +15,30 @@ description: Audit and, when authorized, enable or repair Android R8 optimizatio
 - 设备验证：沿用本任务已有明确授权；缺授权时先完成可独立推进的分析、修改与产物检查，再询问。缺账号、外设或样本记为未验证，不制造通过结果。
 - 当前环境有第三方 r8-analyzer 时可作辅助参考，但不要依赖其安装、照搬其默认删除建议或隐藏异常。该技能自身足以完成流程。
 
+## 快捷指令「全面审计」
+
+用户输入 `$android-r8-release-audit 全面审计` 时，按以下完整请求执行。用户补充的目标变体、历史版本和限制优先。
+
+> 全面审计当前项目的 Release 混淆配置。结合实际生效的规则和对应发布产物，分别核实 R8 混淆、优化、代码缩减与资源缩减是否生效，找出遗漏、冲突、冗余和过度保留。重点检查 JSON 与实体的双向转换，以及历史版本升级后读取旧数据的兼容性。按风险从高到低列出问题、证据、影响范围、最小修复方案和验证办法。先给方案，等我确认后再修改。
+
+- **核实实际效果。** 按下文步骤 1–3 追溯应用、依赖和生成规则，用步骤 5 中已有的合并配置、mapping、usage、seeds 和 DEX 交叉验证。标明产物对应的变体、版本及与当前源码的差异。区分已证实的问题与待验证风险。
+- **检查旧版写入、当前版读取。** 从接口、缓存、数据库转换器和持久化队列的实际读写入口追踪 serializer、嵌套模型、枚举、泛型和构造器。优先选择用户指定版本及数据格式或归属规则变化前的版本，对照历史源码、对应 mapping 和可用脱敏样本，检查旧混淆字段名、缺失或改名字段、类型变化、空值和未知枚举。关注解析异常、静默丢值、错误覆盖，以及涉及账号或设备时的归属隔离。区分混淆、序列化配置与业务迁移问题。
+- **先交付方案。** 先列可能造成崩溃、数据丢失或归属错误的问题，再列优化建议。逐项给出触发条件、证据位置、修复范围和验收场景。分别标明静态检查、混淆产物核验和实际升级验证的结果。缺少匹配产物或历史样本时列出缺口，不能以当前版本自读自写代替跨版本验证。
+
+快捷指令默认只读，使用已有材料，不改文件、不运行 Gradle、不操作设备。用户另行明确授权的构建、测试或修复按授权范围执行。普通开发中的局部检查仍按下节执行。
+
 ## 普通开发：局部模型检查
 
-新增/修改 DTO、本地 JSON 缓存、嵌套类型、枚举或反射入口时自动适用，包含新增未跟踪文件，不要求用户先说“检查混淆”。仅沿本次类型和实际消费者追踪，按[规则与反射检查](references/rule-audit.md#普通开发的模型检查)确认 serializer/adapter、字段/枚举名称、类型存活、构造器/泛型与有效规则。纯 UI/普通逻辑类先判用途，不机械加注解或 keep。
+新增或改动 DTO、本地 JSON 缓存、其嵌套类型/枚举，或反射入口时，包含新增未跟踪文件，沿实际序列化或动态消费者核对 [规则与反射检查](references/rule-audit.md#普通开发的模型检查)。检查 serializer/adapter、字段和枚举名、类型存活、构造器/泛型及生效 keep；普通 UI/逻辑类型不因是枚举或嵌套类就加注解或 keep。
 
-这一路径不自动执行下面的完整优化审计：先完成静态证据及授权范围内的最小修复；确有必要且符合项目边界时才做目标 minify/产物验证。使用现有配置和依赖，交付区分静态、混淆产物及旧数据运行状态。
+局部检查先交静态证据和已授权的最小修复；项目边界允许且确有必要时才做目标变体 minify 或产物检查。分别记录静态、产物及旧数据运行证据。只有显式审计、Release 失败或新证据指出跨模块风险时，才扩展下节中相应范围。
 
 ## 执行顺序
 
 1. **确认基线与变体。** 从实际生效的插件声明、版本目录/约定插件、Gradle 配置与已解析依赖确认 AGP、R8 覆盖版本、build type/flavor、签名和产物。只审计进入目标变体的模块，settings 中列出不代表应用依赖。保留用户差异，按项目入口定位，不全仓漫扫。
 2. **检查优化配置。** 确认代码优化、混淆、代码缩减和资源缩减各自是否生效，查看 full-mode 覆盖、默认规则与所有包含规则。传统 DSL 检查 minifyEnabled、shrinkResources、proguard-android-optimize.txt；新版 DSL 按实际 AGP 官方文档核实等价配置。不要顺手升级 AGP/库，或把某版本的实验开关推广到全部项目。
 3. **按证据审计规则。** 阅读 [规则与反射检查](references/rule-audit.md)。建立短表：规则/来源、动态用途、保留或收窄理由、验证路径。检查目标版本的 AAR/JAR consumer rules、生成规则及最终合并配置。库名、宽泛程度和第三方建议都不能单独证明规则冗余。
-4. **修复最小集合。** 改实际配置或 app/library 所属规则，保留构造、泛型、字段名或成员名所需的约束。业务协议、缓存格式、签名、权限和版本迁移不随规则修复改变；需要变动时按已有授权处理。未知闭源 SDK 可先局部保守保留，说明成本与未验证部分。
+4. **获准后修复最小集合。** 改实际配置或 app/library 所属规则，保留构造、泛型、字段名或成员名所需的约束。业务协议、缓存格式、签名、权限和版本迁移不随规则修复改变；需要变动时按已有授权处理。未知闭源 SDK 可先局部保守保留，说明成本与未验证部分。
 5. **验证最终产物。** 按 [产物与设备验收](references/verification.md) 检查实际合并规则、mapping、移除记录及 APK 内 DEX/资源。原始规则存在或构建成功，不足以证明动态入口保留。
 6. **运行相关场景并交付。** 在授权设备上验证最终包与必要的历史数据兼容。按“源码/构建/产物/安装/场景/日志”分别报告完成状态，提供本次修改、证据、未覆盖风险与恢复或后续路径。
 

@@ -2,9 +2,21 @@
 
 面向 Android 工程与智能体协作流程的可复用 Codex Skills 集合。本仓库只收录由 [ahiwey](https://github.com/ahiwey) 编写和维护的 Skill，不包含本机 Codex 环境中安装的第三方 Skill。
 
-仓库维护版本 `0.1.4`（[VERSION](./VERSION)）。AndroidEasyRules 使用其独立版本号。
+仓库维护版本 `0.2.0`（[VERSION](./VERSION)）。AndroidEasyRules 使用其独立版本号。
 
 ## 版本记录
+
+### 0.2.0 — 2026-12-14
+
+- 蓝湖工作流支持按指定来源读取内置浏览器画板或本地设计图与切图。禅道修复按本次授权分别执行视觉验收和字段写回。
+- Android 16 适配区分局部兼容问题和发布验收。R8 审计区分日常模型变更与全面审计，提交迁移按实际影响选择检查项。
+- 工作流复盘支持直接分析单次失败。精简开源集成、FAQ 同步、QRing 示例打包和推理菜单的使用说明。
+- `ppt-bugfix-workflow` 按指定幻灯片追踪问题、实际修复路径和验收证据，分别记录静态、截图和运行结果。
+
+### 0.1.5 — 2026-12-04
+
+- `lanhu-android-fast-workflow` 改为通过 Codex 内置浏览器读取目标画板及可见标注，移除蓝湖下载和本地设计导出包入口。
+- 增加画板版本、填充与图层透明度、长页背景和授权验收规则。已完成 Skill 自测、独立行为演练、浏览器实操及代表场景离屏对照。
 
 ### 0.1.4 — 2026-12-02
 
@@ -34,16 +46,17 @@
 | Skill | 主要功能 | 适用场景 | 详细说明 |
 | --- | --- | --- | --- |
 | `QRingSDkSampleSkill` (`qring-sdk-sample-skill`) | clean 后压缩固定八项 Sample 文件，导出中英文 PDF、收集 SDK AAR 并生成交付 ZIP；记忆输出目录。 | QRing Sample 对外打包、修改打包目录、版本回退和交付文件校验。 | [执行流程](./skills/qring-sdk-sample-skill/SKILL.md) |
-| `lanhu-android-fast-workflow` | 本地原图与 `xxhdpi` 切图优先，默认不调用 MCP，复用共用布局并完成主要交互、跳转和轻量验收。 | 几页 Android UI 快速实现、状态切换、缺页占位与单点精修。 | [打开文档](./skills/lanhu-android-fast-workflow/README.md) |
+| `lanhu-android-fast-workflow` | 按指定来源读取蓝湖画板或本地切图，复用公共布局，按授权验收交互与跳转。 | 几页 Android UI 快速实现、状态切换、缺页占位与单点精修。 | [打开文档](./skills/lanhu-android-fast-workflow/README.md) |
 | `multilingual-faq-sync` | 将 FAQ 的增删改按英语结构坐标快速同步到默认 11 个语言 JSON，自动处理编号、占位符和一致性验证。 | `q_cn/q_en` 等 FAQ 多语言维护、批量新增、删除、更新与结构修复。 | [打开文档](./skills/multilingual-faq-sync/README.md) |
 | `android-string-resource-audit` | 审计、补齐并安全排序 Android 多语言 `strings.xml`，检查占位符、编码、乱码和键顺序。 | 缺失翻译、英文回退、批量同步 `values-*`、资源排序。 | [打开文档](./skills/android-string-resource-audit/README.md) |
 | `android-open-source-integration` | 规划并实施可追溯、可访问、可移除且符合许可证要求的 Android 开源代码集成。 | 集成 GitHub Android 项目、页面、资源、依赖或模块。 | [打开文档](./skills/android-open-source-integration/README.md) |
-| `android16-adaptation` | 审计、实施和验证 Android 16 / API 36 兼容性及发布就绪状态。 | 升级 SDK 36、edge-to-edge、预测性返回、16 KB、平板/折叠屏适配。 | [打开文档](./skills/android16-adaptation/README.md) |
+| `android16-adaptation` | 审计、实施和验证 Android 16 / API 36 兼容性及发布就绪状态。 | 升级 SDK 36、平台行为变化及 16 KB 发布核对。 | [打开文档](./skills/android16-adaptation/README.md) |
 | `commit-migration` | 将提交、分支或另一仓库中的指定文件等价迁移到当前 Android 分支，并适配包名、资源和 Manifest。 | 跨分支、跨品牌或跨仓库移植改动。 | [打开文档](./skills/commit-migration/README.md) |
-| `optimize-agent-workflow` | 从近期任务证据中定位返工、耗时和 Token 浪费，并安全改进规则、Prompt 与工作流。 | 智能体任务复盘、持续优化、规则治理。 | [打开文档](./skills/optimize-agent-workflow/README.md) |
+| `optimize-agent-workflow` | 从单次失败或跨任务样本定位返工、耗时和 Token 浪费，验证规则与工作流改进。 | 智能体任务复盘、持续优化、规则治理。 | [打开文档](./skills/optimize-agent-workflow/README.md) |
 | `reasoning-playbooks` | 展示、选择并执行 12 种常用推理与决策方法。 | 概念解释、事实核查、方案比较、系统调研和最小实验。 | [打开文档](./skills/reasoning-playbooks/README.md) |
 | `android-r8-release-audit` | 审计与修复 R8 优化、混淆、代码/资源缩减和保留规则，分阶段验证产物与运行路径。 | Release 优化、ProGuard/consumer rules 排查、反射与序列化异常。 | [执行流程](./skills/android-r8-release-audit/SKILL.md) |
-| `zentao-bug-fix` | 按条件读取禅道 Bug、排除已修复问题，支持每个 Bug 新建侧栏聊天并行修复，由主聊天验收、写回并汇总结果。 | 指定编号或按未确认/已确认筛选；多任务默认最多 3 条，保留设备授权与可配置完成状态。 | [执行流程](./skills/zentao-bug-fix/SKILL.md) |
+| `ppt-bugfix-workflow` | 按指定幻灯片核对问题、修复路径和验收证据。 | 根据测试人员提供的 PPT 或 PPTX 修复问题、复查结果。 | [执行流程](./skills/ppt-bugfix-workflow/SKILL.md) |
+| `zentao-bug-fix` | 按条件读取禅道 Bug、排除已修复问题，明确要求多任务才分开处理，按本次授权验收、写回并核对结果。 | 指定编号或按未确认/已确认筛选；多任务默认最多 3 条，保留设备授权与可配置完成状态。 | [执行流程](./skills/zentao-bug-fix/SKILL.md) |
 
 独立项目 [AndroidEasyRules](https://github.com/ahiwey/AndroidEasyRules) 仍以其原仓库为准，本仓库只提供链接，不重复收录。 Android 分流、布局修复与验证 Skill [android-fast-workflow](https://github.com/ahiwey/AndroidEasyRules/blob/main/plugins/android-easy-rules/skills/android-fast-workflow/SKILL.md) 也在该仓库维护。
 

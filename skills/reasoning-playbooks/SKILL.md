@@ -1,6 +1,6 @@
 ---
 name: reasoning-playbooks
-description: 统一展示、选择并执行 12 种常用推理与决策方法。Use when the user says “常见Prompt”, “常见 Prompt”, “思考菜单”, asks which reasoning method fits a problem, specifies a method number, or invokes $reasoning-playbooks to compare options, explain concepts, verify claims, research a topic, design an experiment, or explicitly explore strengths and life paths.
+description: 按用户要求显示、推荐或执行编号推理方法。入口包括“常见Prompt”“思考菜单”、用户明确要求采用菜单中的某个方法编号或方法名、以及调用 $reasoning-playbooks。
 ---
 
 # 常见 Prompt
@@ -46,7 +46,7 @@ description: 统一展示、选择并执行 12 种常用推理与决策方法。
 - 5：分开可验证事实、推断和价值判断，核查来源、时间、上下文与推理链。
 - 6：使用三个互补专业视角分析同一问题，再汇总共同事实、真实分歧和综合方案。
 - 7：区分基本事实、惯例假设、真实目标和约束，从底层重新推导最简单路径。
-- 8：抽象问题结构，从至少三个远领域寻找可迁移机制，并转成低成本实验。
+- 8：抽象问题结构，从能提供不同机制的领域选择有用借法，再转成低成本实验。
 - 9：分别提出 A、B 两方最强论证、适用条件和风险，再基于关键变量明确判断。
 - 10：选择最可能改变结论的假设，设计低成本、可逆、指标与停止条件明确的实验。
 - 11：基于用户提供的具体经历探索能力、兴趣和能量模式，只给可验证的可能性。
@@ -54,7 +54,7 @@ description: 统一展示、选择并执行 12 种常用推理与决策方法。
 
 ## 执行规则
 
-- 插件内可读取时，先读取 `../android-easy-rules/assets/rules-pack/reasoning-playbooks.md` 中的使用边界和目标方法，再执行；独立安装时按本文件的最小方法定义执行。
+- 本页定义足以执行默认路径。已有插件内的 详细方法（`../android-easy-rules/assets/rules-pack/reasoning-playbooks.md`） 可按需查阅，尤其适合用户要求严格复现方法的完整版本。
 - 只选择可能改变结果的方法，不在明确、简单的任务上机械叠加流程。
 - 事实、推断、价值判断和建议分开表达；证据不足时标记未核实。
 - 专家视角默认在当前回答内完成，不自动创建子代理。

@@ -1,6 +1,6 @@
 ---
 name: qring-sdk-sample-skill
-description: "QRingSDkSampleSkill：把 QRing Android Sample 打包为对外交付 ZIP，执行 clean、收集固定八项工程文件、导出中英文接入 PDF、选择当前或最新 SDK AAR；支持持久修改后续打包目录。用户要求 QRing Sample 打包、生成 SDK 交付包或修改其输出目录时使用。"
+description: "把 QRing Android Sample 打包为本地 SDK 交付 ZIP，含 Sample、双语接入 PDF 和适用的 AAR。用于明确要求打包、预览交付计划或查看/修改默认输出目录的请求。"
 ---
 
 # QRingSDkSampleSkill
@@ -48,4 +48,4 @@ PDF 使用本地无脚本浏览器渲染，禁止联网加载文档资源；文�
 
 给出最终 ZIP 的**绝对路径 Markdown 链接**、SDK 版本、四项内容、clean/压缩/PDF 校验结果。发生 AAR 回退、旧包归档、未完成视觉或运行检查时如实说明。打包成功不代表 Sample 编译或设备运行已通过。仅修改目录时返回已保存的根目录及下次路径格式。
 
-维护此 Skill 时运行 `python scripts/test_package_sample.py --work-dir "<project>/testdocs/<日期>-任务/tests"` 和 `node --test scripts/test_render_pdf.mjs`，再以真实 Sample 完成一次 clean/PDF/ZIP 闭环。发布前验证 SKILL.md 和仓库差异；未经明确授权不升级 AndroidSampleSkill 版本、不 commit、不 push，提醒用户升级和提交远端。
+维护打包或转换逻辑时用 `python scripts/test_package_sample.py --work-dir "<project>/testdocs/<日期>-任务/tests"` 和 `node --test scripts/test_render_pdf.mjs` 检查受影响脚本。真实 Sample 的 clean/PDF/ZIP 闭环用于验证打包行为变更，并须有本次打包授权。文档或触发调整只检查格式、引用和相关路由案例。版本升级、commit、push 或发布均按各自授权执行。

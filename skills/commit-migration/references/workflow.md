@@ -29,6 +29,16 @@ Verify abbreviated refs and branch spellings in Git; escaped underscores in pros
 
 ## Tool fallback
 
+A small known migration can use focused Git and file reads immediately. Choose an installed migration tool for wider, uncertain or cross-component evidence when it reduces work. For CLI syntax, use:
+
+```powershell
+python -m commit_migration analyze --repo <target-repo> --commit <sha>
+python -m commit_migration analyze --repo <target-repo> --range A..B
+python -m commit_migration analyze --repo <target-repo> --branch origin/feature_x --recent 3
+```
+
+Repeat `--commit` for multiple commits. See [the cross-repository path](cross-repo-fast-path.md) for local file-set and source slice arguments.
+
 1. Inspect currently exposed tools once. Use migration MCP only when callable; a name in this skill or a configured server is not evidence that it is connected.
 2. If MCP is absent, probe the chosen existing Python environment once, for example `python -c "import importlib.util; print(importlib.util.find_spec('commit_migration') is not None)"`. A miss in that interpreter is not a claim about every environment. Use a known project virtualenv if one is already specified.
 3. If available, run one scoped CLI analysis. Request compact output; expand only unresolved rows. Do not repeat the dossier unless source/target files changed or new dependencies were found.

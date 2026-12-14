@@ -1,6 +1,6 @@
 ---
 name: multilingual-faq-sync
-description: Reconcile and synchronize FAQ routes, locale JSON, additions, deletions, edits, numbering, and translations across the required 11 locales plus any extra locales already present in the branch. Use for localized FAQ files or `q_*` routes, including projects whose English baseline is embedded in Vue/JavaScript instead of `en.json`.
+description: Synchronize localized FAQ source files and routes, including q_* routes and an English baseline in JSON or Vue/JavaScript. Use for FAQ additions, deletions, edits or locale alignment across the required and branch-specific locales.
 ---
 
 # Multilingual FAQ Sync
@@ -49,7 +49,7 @@ Preserve structure, ordering, numbering style, placeholders, brands, encoding, i
 
    The write command reloads the written sources and runs the structural audit before reporting success. Its JSON report lists operation coordinates, target files, written files, FAQ counts, and validation results. Run a separate `audit` only after external edits or when an independent recheck is requested.
 
-7. Run `git diff --check`, search for deletion residue, and inspect only changed source files. Build only if imports, routes, schema, or runtime rendering changed.
+7. Run `git diff --check`, search for deletion residue, and inspect only changed source files. If imports, routes, schema or runtime rendering changed, follow the project's build or verification rules.
 
 For operation fields and examples, read [references/change-spec.md](references/change-spec.md) only when constructing a spec.
 
@@ -65,13 +65,7 @@ For operation fields and examples, read [references/change-spec.md](references/c
 - Do not install translation plugins for one-off edits. Use a translation provider only when already authorized or when sustained volume justifies credentials, cost, terminology, and review setup.
 - Do not rerun translation or full builds after deterministic validation succeeds unless new evidence requires it.
 
-## Token and time limits
-
-- Prefer `audit --json` (12 error samples by default), `inspect --contains`, and `inspect --faq` over printing full files. Increase `--max-errors` only when a specific repair needs more evidence.
-- Never load all locale JSON files into model context after structural alignment passes.
-- Combine related operations and all changed-string translations into one pass.
-- Deletion/reordering is local-only and should not trigger web access or translation.
-- Stop after one preview, one write with its built-in reload audit, and one diff review unless a check fails.
+Keep inspection output compact: use `--max-errors` only when the default sample cannot explain an in-scope failure. Deletion or reordering needs neither translation nor web access.
 
 ## Delivery
 
