@@ -1,4 +1,4 @@
 interface:
   display_name: "蓝湖 Android 快速实现"
-  short_description: "按指定蓝湖画板或本地设计图实现 Android 页面，复用项目组件并按授权验收"
-  default_prompt: "使用 $lanhu-android-fast-workflow 核对 Codex 内置浏览器中的蓝湖画板及可见标注，或使用指定的本地设计实现页面和交互，复用共用组件并按本次范围验收。"
+  short_description: "核对蓝湖画板与项目差异，逐页实现 Android 设计、原图和截图验收"
+  default_prompt: "使用 $lanhu-android-fast-workflow 先查项目 UI 差异记录与指定修复，沿用批次授权，仅补问缺少的权限。蓝湖标注与切图优先用内置浏览器，也可直接使用指定的本地素材。禅道联动时沿用本批授权，主任务读取禅道优先内置浏览器，独立子任务处理禅道优先 Chrome。用户指定入口优先。全量任务主动枚举画板和状态，逐页核对切图、绑定与授权范围内的最终截图，复验前重查差异。多页仍有未决项时集中询问是否逐项截图并分别新建对话，确认后执行。"
