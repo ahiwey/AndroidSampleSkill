@@ -1,25 +1,27 @@
-# Output Templates
+# 按任务选用的输出
 
-Use only sections relevant to the current step. A short table or report paragraph is enough when the source and change are known.
+先给结论和影响。简单任务用短段落即可。仅列出能影响决策或复核的字段，不为填表编造数据。
 
-## Source choice
+## 选型
 
-| Project and URL | Release tag/commit | Code and asset license | Scope/useful screens | Adaptation cost or risk |
+| 候选与固定版本 | 可交付行为与源码证据 | 代码与素材许可依据 | 宿主适配与成本 | 结论或待补证据 |
 | --- | --- | --- | --- | --- |
 
-If the user asked for stars or publication evidence, record the observation and date. If a candidate is excluded, state the material reason.
+指定仓库只评该项。多个候选说明为什么选它、什么条件会改变选择。数量目标按“要求 / 可交付 / 缺口”列出，区分预估和已验证。例如，两个模块各有 4 张在用图标，其中 2 张共用，合并后应记 6 张。
 
-## Implementation boundary
+## 接入方案与验收
 
-| Source scope | Target entry, state and destination | Package/resource alias | Dependencies and Manifest/R8 footprint | Verification and removal |
+| 上游功能与文件 | 宿主入口和操作结果 | 关闭时原行为（如适用） | 新增、复用、排除及原因 | 验证依据或待验项 |
 | --- | --- | --- | --- | --- |
 
-Document existing behavior with the switch disabled if gating is approved. List the actual gate sites and user paths. If a source requirement remains unfilled, state the impact and user decision required.
+按影响列出包与资源前缀、依赖、清单、R8、共享使用方、回退边界。涉及审批的变更集中说明。升级时补充旧版到新版差异、保留的本地行为、如何验证修复和能否安全回退。
 
-## Source record and handoff
+## 来源记录
 
-- Import date, source URL, commit or tag, code/asset licenses, required notices and included/excluded scope.
-- Adapted packages, resources, dependencies, Manifest/R8 additions and the location of reachable entries and any approved switch.
-- Number of screens, assets or other components only when requested or needed to verify scope.
-- Removal steps by source: entries, packages/resources, dependencies, Manifest/R8 blocks and source record.
-- Verification results, unresolved risks and any permitted build/runtime checks that remain pending.
+沿用项目既有文档，`Insert qc` 默认在 `docs/insert_qc_sources.md`。每个来源独立记录，按需附[可执行检查所需的记录块](checks.md)。机器字段与正文只维护一份事实。
+
+- 来源 ID、导入日期、仓库 URL、实际提交或制品版本、关键实现和许可链接。分别记录代码、依赖与素材的适用条款、版权、修改声明和 NOTICE 落点。
+- 上游目录或文件 → 宿主包、资源、依赖和配置。明确排除项、本地差异、共享项及其使用方。
+- 用户可触达的入口、开关和结果。记录可复查的路径、符号和变体。列出该来源的移除顺序与须保留项。
+- 涉及专用字符串时记录默认 `res/values/strings.xml` 路径、末尾专属块、`translatable="false"`、键或独占前缀、默认语言、限定目录清理范围和仍复用的宿主资源。
+- 交付时给出真实验证范围和结果。移除复核列“文件与行号 / 命中及归属 / 影响与处理”，区分已确认残留、需复核线索与须保留的共享引用。

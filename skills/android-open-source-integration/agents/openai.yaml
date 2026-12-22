@@ -1,4 +1,4 @@
 interface:
-  display_name: "Android Open-Source Integration"
-  short_description: "规划并安全集成可追溯、可移除的 Android 开源项目代码"
-  default_prompt: "使用 $android-open-source-integration 规划并实施当前 Android 项目的开源代码集成。"
+  display_name: "Android 开源功能集成"
+  short_description: "从 GitHub 选型、接入和更新 Android 功能，核对开关、来源与移除残留"
+  default_prompt: "使用 $android-open-source-integration 为当前 Android 项目评估并接入所需的开源功能，说明来源、实际入口和验证结果。"

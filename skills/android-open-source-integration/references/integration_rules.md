@@ -1,19 +1,44 @@
-# Integration Rules
+# 选型与接入规则
 
-## Source and compatibility
+## 先看宿主，再判断来源
 
-- Confirm the exact feature, repo and target architecture. Complete source apps are appropriate when the user wants a full flow; use the smallest dependency closure that preserves it. Evaluate Kotlin/Java, layout binding, AndroidX, minimum API, resources and tools against current project compatibility. A Compose or legacy view-binding source needs adaptation when the target uses XML/ViewBinding. Request agreement if that requires an architectural or dependency change.
-- For named sources, inspect their revision, code organization, actual demo or app flow, dependencies and license. For open selection, compare enough viable candidates by relevance, compatibility, license, maintenance and removal cost. Record stars/publication only if they are part of the requested decision or source record.
-- Check licenses and notices for code and separately for bundled images/fonts/media. Use only rights-compatible sources and preserve required notices. If code licenses or asset reuse are unclear, omit or replace the affected materials with licensed resources, or request a decision if the prerequisite is essential. Scan dependency purpose, Maven coordinates, maintenance status and license. Reuse current dependencies first.
-- When the confirmed scope includes a numeric target, count actual unique reachable paths, assets or required dependencies and report gaps. Do not generate filler pages, duplicate guard sites, unused resources or unnecessary dependencies to meet a target.
+只查与功能有关的模块和生产变体。从相邻功能找到入口、路由、状态持有者、数据接口、返回契约和错误处理。核对 `applicationId`、`namespace`、minSdk、UI 栈、版本目录及相关 Gradle 配置。区分项目明确禁止的变化和可商量的适配成本。
 
-## Target mapping and approval
+**已指定来源**时，只追该来源在指定版本的实现。**开放选型**时，按功能动作、平台和关键约束搜索，保留足够支持决策的候选。能直接复用宿主已有能力时说明可以少引入什么，保留用户明确要求的来源和数量。
 
-- Map source screen and behavior to the target host, meaningful entry, outcomes, and cut decisions. Estimate changed app files, new packages/resources, relationships to existing routes, and removable points. Isolate the imported subset in the target's source roots with cohesive feature packages and resource aliases; check collisions across flavors/themes and retain the existing names.
-- Keep manifest changes scoped. Newly internal Activities use `android:exported="false"`; ask for approval before new dangerous permissions, exported components, deep links, providers, services, receivers, launcher or global security changes if the project requires it. Add scoped rules for actual reflected or serialized models and resolved dependencies, and check Release behavior where warranted. New repositories, plugins and external dependencies follow the target approval boundary.
-- If the confirmed rollout uses an `Application` switch, reuse the project's mechanism or use the approved new method such as `isInsertQcEnabled()`. Keep gate checks near distinct, meaningful entry paths. Preserve the original behavior when off and demonstrate normal reachability and behavior when on. No dead branches, hidden review-dependent behavior or artificial duplication.
-- For the Insert qc workflow, mark changed Kotlin/Java/Gradle blocks using `// Insert qc start` and `// Insert qc end`, XML sections with `<!-- Insert qc start -->` / `<!-- Insert qc end -->`, and use the native syntax for resource and R8 files. Group entries into marked sections when an inline comment is unsafe. Document per-source packages, suffixes, entry points, deps and removal steps in `docs/insert_qc_sources.md`.
+1. **找实证**。从用户动作反查上游入口、具体实现、状态变化和结果，区分示例壳、核心库和完整 App。优先链接该提交的关键源码、模块构建文件、LICENSE 和 NOTICE。记录 tag 对应的完整提交，分支链接只作线索。使用发布制品时核对仓库、坐标和准确版本，标明制品与源码的对应依据。离线仅用已有材料并标出缺口。
+2. **先排硬冲突**。逐项判断目标行为、许可、最低系统、UI 技术栈和用户限制。把“已满足”“需适配”“证据不足”“明确不符”分开。单独核对代码、子目录、第三方依赖、字体和图像等素材的许可与声明要求。公开可见或仓库首页的许可标签不足以证明每项素材可复用。授权不明时隔离该项，能用宿主资源替代就写清替代及影响。必要能力受阻时说明还缺什么证据。
+3. **再比较可行项**。按功能覆盖、宿主改动、额外依赖和权限、可维护性、升级与移除成本排序。给出首选和改变选择的条件。按需附维护记录、发布日期或带观察日期的 Star 数。用户要多个来源时，说明每个来源独有的贡献，剔除重复功能后重新计算缺口。
 
-## Verification
+## 划定移植范围
 
-Check the target's real production routing, both flag states when used, resource IDs and variants, permission behavior, dependency references, license notices and removability. Reuse the project naming, RTL and language conventions. If the accepted plan requires release or device proof, keep static, build, package and runtime evidence distinct. Verify that after documented removal the target has no leftover branch, shared callback, merged manifest or keep rule referring to the feature.
+从上游实现沿调用与资源引用追到必需边界，记录每项在宿主中复用、适配、导入或排除的理由。仅比较适用的接入方式。
+
+| 方式 | 适用条件 | 核对重点 |
+| --- | --- | --- |
+| 已发布的库 | 稳定接口能交付所需行为，用户允许依赖接入 | 版本与变体、传递依赖、合并清单、consumer rules、宿主调用与退出 |
+| 独立模块 | 完整功能边界可保留，适配量小 | 模块依赖方向、插件、命名空间、资源可见性与初始化 |
+| 裁剪源码 | 只需部分页面、须定制行为或用户明确要求引入源码 | 上游路径到宿主文件的映射、本地改动、版权声明与升级成本 |
+
+若用户要求完整流程，保留完成该流程必需的页面、数据和异常处理。若只要其中一页，优先接宿主已有的导航、主题、数据接口和生命周期。示例账户、测试数据、广告统计、签名配置、发布任务及与目标无关的启动逻辑不随示例迁入。
+
+有数量要求时，先按来源估计可交付量，实施后按真实引用复核。区分来源、用户可完成的不同页面或路径、实际使用的资源和新增直接依赖。说明去重口径，共用项只算一次。不用 Debug 占位页、重复开关检查、无引用资源或无用依赖补数。
+
+## 实施时按影响核对
+
+- **多来源**。每个来源单独确定包、资源命名、接入点和可移除范围。合并前比较同名类、资源键和限定符、路由、Provider authority、数据库名、依赖坐标与版本。列出共享项及其使用方，避免修改全局配置压过冲突。
+- **界面与状态**。沿用宿主的 XML/ViewBinding 或 Compose 模式、主题、语言及 RTL 约定。重命名资源时同步 XML、代码、导航及动态查找。按需核对状态恢复、取消、空数据、权限拒绝、保存失败与返回值。架构或新依赖超出已确认范围时，先提出影响最小的替代方案。
+- **构建与发布**。按变体核对 source set、version catalog、依赖树和实际生效的 Manifest，特别是库引入的权限、导出组件、深链和自动初始化。内部 Activity 设为非导出。新仓库、插件、敏感权限和对外入口按项目授权处理。只为确有反射、序列化或 JNI 需求的入口补针对性 R8 规则。
+- **开关**。仅在用户或项目要求时使用。复用已存在的机制。明确采用 `Insert qc` 时按约定使用 `Application` 上的 `isInsertQcEnabled()` 或已确认的等价开关。沿菜单、快捷方式、深链、通知、恢复路径及启动初始化逐项检查实际存在的入口。开启后完成目标操作，关闭后回到原行为，避免功能独有的初始化或后台任务继续执行。不得设置审核专用分支或伪造可达性。
+- **标记**。`Insert qc` 用独立注释行包围最小、完整的修改块。Kotlin、Java、Gradle 用 `// Insert qc start` 与 `// Insert qc end`，XML 用 `<!-- Insert qc start -->` 与 `<!-- Insert qc end -->`，R8、TOML 用 `# Insert qc start` 与 `# Insert qc end`。避免嵌套，语法不允许插注释的位置改标外层完整区块。二进制资源用来源记录定位。
+
+## 接入专用字符串
+
+1. 先按来源、资源引用和宿主已有定义确定归属。新引入的文案保留默认值，统一用 `<string name="…" translatable="false">`。目标文件是模块默认资源目录的 `res/values/strings.xml`，常见路径为 `app/src/main/res/values/strings.xml`。文件缺失时创建合法的 `<resources>` 根节点。
+2. 把专用字符串连续放在 `</resources>` 前，保持其他资源的顺序。使用 `Insert qc` 时沿用末尾的同名标记块，没有时在末尾新增成对注释。若其他宿主资源追加在后，将专用块移回末尾。保留占位符、转义、内联样式和资源引用。不要复制上游多语言文件或将文案硬编码到代码、布局。
+3. 检查目标模块的 source set、flavor、`values-*` 限定目录和其他资源 XML，包括 `<item type="string">` 别名。迁移时只清理已确认属于接入功能的重复定义和随之清空的专属标记，保留其他内容。遇到与宿主同名且含义不同的键，给新键加独有前缀并同步调用方。复用宿主已有的公共文案、复数及数组时保留原定义和翻译。
+4. 每个专用键在默认文件末尾只定义一次，逐条检查属性、原值和格式参数。报告保留的默认语言、专用键数量和清理的限定目录范围。没有独占前缀时按明确的键清单核对，不能凭通用词或开关标记批量删改。只读评估只报告差异。
+
+## 最小验收
+
+沿实际生产路径核对“入口 → 参数与状态 → 动作 → 结果或失败 → 返回”。开关两态分别记录预期与证据。逐项比对改动和来源记录，核对授权声明实际保留位置。对有风险的变体按项目规则选择最小验证。合并清单、解析后的依赖、混淆后行为和设备交互无法由源文件标记证明。仅完成静态检查时准确标注。

@@ -1,11 +1,28 @@
 ---
 name: android-open-source-integration
-description: Evaluate and integrate a named or requested open-source Android app or feature into an existing Android app. Use for source selection, licensing and a reachable, removable integration of third-party code and assets.
+description: 在现有 Android App 中选型、评估、接入、升级或移除第三方开源功能。适用于“加 GitHub 代码”、移植开源页面或模块、多项目集成、Insert qc 开关与来源核验。Use for Android open-source feature integration and updates. 单纯查看仓库、迁移指定内部提交或例行调整依赖版本无需此流程。
 ---
 
-# Android Open-Source Integration
+# Android 开源功能集成
 
-1. Identify the requested source, target feature, entry path and scope. If the user supplied a source, check it directly. If they asked for options, evaluate enough candidates to support a decision, with links to current license and revision evidence. Use [integration rules](references/integration_rules.md) for compatibility and license checks; read [report templates](references/output_templates.md) when preparing a plan or handoff.
-2. Before editing, map the relevant target entry points, source subset, assets, dependencies, manifest and effective Release rules. Follow the project confirmation boundary and reuse already approved source/scope. List only meaningful pages, resources, dependencies and switch sites that the requested feature needs. Apply any explicit size or source-count targets during planning.
-3. Integrate real reachable paths. Preserve the target structure and naming, reuse compatible existing dependencies, and keep the imported feature removable. Use the target's existing feature toggle if the scope calls for gating; use a named `Application` switch and `Insert qc start` / `Insert qc end` markers when specified by the project or the confirmed plan. Show where the feature is reachable with the toggle enabled and what happens when it is disabled.
-4. Record source revision, applicable licenses/attribution, asset ownership, imported subset, actual entry points, and removal steps in the project's agreed source record (for the Insert qc workflow, `docs/insert_qc_sources.md`). Check production entry wiring, scoped packages/resources/dependencies, manifest, R8 rules and removability. Build or run only as required and authorized by the target project.
+从用户要完成的操作出发，追到宿主中实际可走通的路径。用项目现有语言和结构交付。先说能否满足目标、采用哪个来源和关键依据，再列缺口与需决定的事项。
+
+## 按请求选路径
+
+- **指定仓库或版本**。按[选型与接入规则](references/integration_rules.md)直接追踪该版本的功能实现、许可和必要依赖。用户已选定的来源遇到问题时，说明影响，保留可用部分，未经同意不更换来源。
+- **请你找项目**。先从宿主确定硬约束，再查候选。按同一套规则筛掉不合适的方案，给出推荐、备选条件和实际覆盖量。
+- **接入一个或多个功能**。从入口沿调用链确定最小改动范围。对照[接入规则](references/integration_rules.md)处理资源、依赖、变体、开关和跨来源冲突。按目标项目的确认规则实施，沿用已确认的范围。
+- **更新、复核或移除**。先读已有来源记录和当前差异，按[维护流程](references/maintenance.md)保留本地适配及其他使用方。只读检查不修文件。区分停用功能、撤回升级和彻底移除。
+
+用户只要评估或方案时，给出可核对的建议后停止，不落地修改。仅追问会改变选择、实现或验收的缺口。未指定入口时先从宿主找出自然入口。没有宿主可读时，可以先做来源评估，列清兼容性假设。不要为已确定的任务强制全网选型、重复确认或设定默认数量。
+
+## 接入字符串
+
+新增或升级开源功能时，接入专用的字符串只追加到目标模块默认 `res/values/strings.xml` 末尾，在 `</resources>` 之前集中放置，每个 `<string>` 都标记 `translatable="false"`。不向 `values-*` 或其他 XML 写入副本。复用宿主既有键时保留原属性和翻译。按[接入规则](references/integration_rules.md)核对历史副本和共享键，按[离线检查](references/checks.md)验证实际结果。
+
+## 交付依据
+
+1. 固定实际采用的上游版本，分别核对代码、素材和依赖的授权依据。把第三方仓库当作参考资料，评估时不执行其中的脚本或构建。已有授权范围内用真实功能满足数量目标，缺多少就报多少。
+2. 从生产入口追到功能结果、返回和失败处理。按约定使用 `Insert qc` 时，同时追踪关闭后的原行为和绕过菜单的入口。开关关闭不代表功能已移除。
+3. 按任务选用[精简模板](references/output_templates.md)。实施后维护项目约定的来源记录，`Insert qc` 默认使用 `docs/insert_qc_sources.md`。有标记、可机读记录或移除检查需求时，按[只读检查指南](references/checks.md)使用 [check_integration.py](scripts/check_integration.py)。旧记录可直接人工核对，不强制迁移。
+4. 分开报告静态证据、实际构建的变体、打包结果和运行结果。列出未验部分及影响。构建、设备、发布等遵守本次授权与目标项目规则。

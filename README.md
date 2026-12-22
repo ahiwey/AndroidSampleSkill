@@ -2,9 +2,14 @@
 
 面向 Android 工程与智能体协作流程的可复用 Codex Skills 集合。本仓库只收录由 [ahiwey](https://github.com/ahiwey) 编写和维护的 Skill，不包含本机 Codex 环境中安装的第三方 Skill。
 
-仓库维护版本 `0.5.0`（[VERSION](./VERSION)）。AndroidEasyRules 使用其独立版本号。
+仓库维护版本 `0.6.0`（[VERSION](./VERSION)）。AndroidEasyRules 使用其独立版本号。
 
 ## 版本记录
+
+### 0.6.0 — 2026-12-22
+
+- `android-open-source-integration` 将接入专用字符串统一追加到默认 `res/values/strings.xml` 末尾，逐条设置 `translatable="false"`。保留宿主已有文案和翻译，升级时检查是否重新带入限定目录副本。
+- 提供来源记录、标记和移除残留的离线检查。使用 `--string-prefix` 可检查接入专用字符串的位置、属性和重复定义。
 
 ### 0.5.0 — 2026-12-22
 
