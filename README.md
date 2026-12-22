@@ -2,9 +2,14 @@
 
 面向 Android 工程与智能体协作流程的可复用 Codex Skills 集合。本仓库只收录由 [ahiwey](https://github.com/ahiwey) 编写和维护的 Skill，不包含本机 Codex 环境中安装的第三方 Skill。
 
-仓库维护版本 `0.4.0`（[VERSION](./VERSION)）。AndroidEasyRules 使用其独立版本号。
+仓库维护版本 `0.5.0`（[VERSION](./VERSION)）。AndroidEasyRules 使用其独立版本号。
 
 ## 版本记录
+
+### 0.5.0 — 2026-12-22
+
+- 新增 `android-background-guide-recorder`，支持三星 One UI 8 中文环境下 QRing Pro 后台运行与锁定应用指南的预演、通知清理、录制、恢复和验收。
+- 成片保留手机原有的操作反馈，无手掌叠加。审核后直接导出到应用项目的 `docs/android-background-guide-recorder/`，旧录制可从原片离线重新生成。
 
 ### 0.4.0 — 2026-12-17
 
@@ -54,6 +59,7 @@
 
 | Skill | 主要功能 | 适用场景 | 详细说明 |
 | --- | --- | --- | --- |
+| `android-background-guide-recorder` | 预演、录制并检查三星 QRing Pro 中文后台指南，导出无手掌视频。 | 后台运行、锁定应用和原片重新导出。 | [执行流程](./skills/android-background-guide-recorder/SKILL.md) |
 | `QRingSDkSampleSkill` (`qring-sdk-sample-skill`) | clean 后压缩固定八项 Sample 文件，导出中英文 PDF、收集 SDK AAR 并生成交付 ZIP；记忆输出目录。 | QRing Sample 对外打包、修改打包目录、版本回退和交付文件校验。 | [执行流程](./skills/qring-sdk-sample-skill/SKILL.md) |
 | `lanhu-android-fast-workflow` | 从蓝湖读取画板、标注并按授权下载所需切图，也支持本地素材。 | Android 页面实现、禅道 UI 问题修复、交互与跳转验收。 | [打开文档](./skills/lanhu-android-fast-workflow/README.md) |
 | `multilingual-faq-sync` | 将 FAQ 的增删改按英语结构坐标快速同步到默认 11 个语言 JSON，自动处理编号、占位符和一致性验证。 | `q_cn/q_en` 等 FAQ 多语言维护、批量新增、删除、更新与结构修复。 | [打开文档](./skills/multilingual-faq-sync/README.md) |

@@ -1,0 +1,68 @@
+{
+  "project": {
+    "prefix": "QRingPro",
+    "package": "com.qingchenghealth.ring.pro",
+    "label": "QRing Pro",
+    "export_languages": ["zh"]
+  },
+  "reference_prefix": "QRing",
+  "reference_base": "https://qcwx.oss-us-west-1.aliyuncs.com/ring/",
+  "page_languages": ["zh", "en", "de", "fr", "ja", "es", "it"],
+  "devices": {
+    "galaxy10": {
+      "brand": "Samsung One UI Android 11",
+      "route": "/Samsung11",
+      "items": {
+        "start": {"label": "自启动设置（允许后台活动）", "key": "samsung11.r3", "source": "QRing_galaxy10_start_zh.mp4"},
+        "lock": {"label": "锁定应用", "key": "samsung11.rs4", "source": "QRing_galaxy10_lock_zh.mp4"}
+      }
+    },
+    "huawei": {
+      "brand": "Huawei EMUI",
+      "route": "/HuaWei",
+      "items": {
+        "start": {"label": "自启动设置", "key": "huawei.r3", "source": "QRing_huawei_start_zh.mp4"},
+        "lock": {"label": "锁定应用", "key": "huawei.rs3", "source": "QRing_huawei_lock_zh.mp4"}
+      }
+    },
+    "xiaomi": {
+      "brand": "Xiaomi MIUI",
+      "route": "/XiaoMi",
+      "fallback": {"de": "en", "fr": "en", "ja": "en", "es": "en", "it": "en"},
+      "items": {
+        "start": {"label": "自启动设置", "key": "xiaomi.r4", "source": "QRing_xiaomi_start_zh.mp4"},
+        "lock": {"label": "锁定应用", "key": "xiaomi.rs3", "source": "QRing_xiaomi_lock_zh.mp4"},
+        "Battery": {"label": "电池设置", "key": "xiaomi.qs4", "source": "QRing_xiaomi_Battery_zh.mp4"}
+      }
+    },
+    "oppo": {
+      "brand": "OPPO ColorOS",
+      "route": "/Oppo",
+      "fallback": {"de": "en", "es": "en", "it": "en"},
+      "aliases": {"start": "Battery"},
+      "items": {
+        "Battery": {"label": "自启动及后台耗电保护", "key": "oppo.r4", "hidden_key": "oppo.os5", "source": "QRing_oppo_Battery_zh.mp4"},
+        "lock": {"label": "锁定应用", "key": "oppo.rs4", "source": "QRing_oppo_lock_zh.mp4"}
+      }
+    },
+    "vivo": {
+      "brand": "vivo Funtouch OS",
+      "route": "/Vivo",
+      "items": {
+        "start": {"label": "自启动设置", "key": "vivo.r5", "source": "QRing_vivo_start_zh.mp4"},
+        "lock": {"label": "锁定应用", "key": "vivo.rs4", "source": "QRing_vivo_lock_zh.mp4"},
+        "Battery": {"label": "后台耗电保护", "key": "vivo.vs5", "source": "QRing_vivo_Battery_zh.mp4"}
+      }
+    },
+    "galaxy": {
+      "brand": "Samsung One UI Android 9",
+      "route": "/Samsung",
+      "history": true,
+      "items": {
+        "start": {"label": "自启动设置", "key": "samsung.r3", "source": "QRing_galaxy_start_zh.mp4"},
+        "lock": {"label": "锁定应用", "key": "samsung.rs4", "source": "QRing_galaxy_lock_zh.mp4"},
+        "Battery": {"label": "后台耗电保护", "key": "samsung.ss5", "source": "QRing_galaxy_Battery_zh.mp4"}
+      }
+    }
+  }
+}

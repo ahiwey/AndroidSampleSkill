@@ -1,0 +1,6 @@
+interface:
+  display_name: "Android 后台操作指南录制"
+  short_description: "预演并录制三星 QRing Pro 无手掌后台操作指南，核对画面与命名"
+  default_prompt: "使用 $android-background-guide-recorder 为当前三星手机录制 QRing Pro 中文后台操作指南，先预演再录制，复核无手掌成片并导出到当前应用项目的 docs/android-background-guide-recorder/。"
+policy:
+  allow_implicit_invocation: true
