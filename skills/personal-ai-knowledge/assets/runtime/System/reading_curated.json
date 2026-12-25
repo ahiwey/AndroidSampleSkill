@@ -1,0 +1,162 @@
+{
+  "physics-blue-sky": [
+    {
+      "title": "Why Is the Sky Blue?",
+      "author": "NASA Space Place",
+      "year": "2022",
+      "url": "https://spaceplace.nasa.gov/blue-sky/en/",
+      "excerpt": "日光进入地球大气后，空气分子会把蓝等较短波长的可见光更强地散向各处。白天看向远离太阳的天空时，进入眼睛的正是这样的散射光。接近地平线时，散射路径和地面反射会使颜色变淡。本文讨论地球常见的大气条件，其他行星的气体和尘埃组成可以带来不同颜色。",
+      "authority": true,
+      "marker": "scattered and rescattered"
+    },
+    {
+      "title": "The Color of Clouds",
+      "author": "National Oceanic and Atmospheric Administration",
+      "year": "无明确日期",
+      "url": "https://www.noaa.gov/jetstream/clouds/color-of-clouds",
+      "excerpt": "晴空中，空气分子远小于可见光波长，发生瑞利散射时短波光散得更强。云滴尺寸较大，会以不同方式散射可见光，云色也受照明条件影响。日出日落时，沿较长大气路径传播的阳光会减少可见的蓝光成分，使照在云上的光偏黄、橙或红。",
+      "authority": true,
+      "marker": "in what is called Rayleigh scattering"
+    }
+  ],
+  "economics-opportunity": [
+    {
+      "title": "2.1 How Individuals Make Choices Based on Their Budget Constraint",
+      "author": "Steven A. Greenlaw, David Shapiro, Daniel MacDonald",
+      "year": "2022",
+      "url": "https://openstax.org/books/principles-economics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint",
+      "excerpt": "机会成本是为做出选择而放弃的最佳可行替代所具有的价值。教材用固定预算下的汉堡和公交票说明，花同一笔钱多买一个汉堡会少买四张票。这个比例取决于示例中的两个价格。计算个人选择的机会成本时，还要考虑时间，以及当时实际可行的用途。",
+      "authority": true,
+      "marker": "the value of the next best alternative"
+    },
+    {
+      "title": "Money and Missed Opportunities",
+      "author": "Andrea Caceres-Santamaria",
+      "year": "2019",
+      "url": "https://www.stlouisfed.org/publications/page-one-economics/2019/10/01/money-and-missed-opportunities",
+      "excerpt": "文章转述了一项关于购买娱乐视频的实验。题目提醒受试者可保留这笔钱另作他用时，表示愿意购买的比例从百分之七十五降到百分之五十五。这个结果来自特定题目和措辞。它说明替代用途有时容易被漏算，影响有多大需要结合具体情境。",
+      "authority": true,
+      "marker": "decreased from 75 percent to 55 percent"
+    }
+  ],
+  "systems-commons": [
+    {
+      "title": "The Tragedy of the Commons",
+      "author": "Garrett Hardin",
+      "year": "1968",
+      "url": "https://www.garretthardinsociety.org/articles/art_tragedy_of_the_commons.html",
+      "excerpt": "Hardin 的思想实验设定一块向所有牧民开放的草场。每位牧民多养一头牛时可以独享出售收益，而新增的过度放牧成本由使用者分摊，个体激励便可能累积成资源耗损。这个机制依赖开放进入、资源有限和成本分摊，改变使用规则会改变结局。",
+      "authority": true,
+      "marker": "Picture a pasture open to all"
+    },
+    {
+      "title": "Are our institutions up to the job?",
+      "author": "Elinor Ostrom",
+      "year": "2010",
+      "url": "https://insights.som.yale.edu/insights/are-institutions-up-to-the-job",
+      "excerpt": "Ostrom 在访谈中指出，允许参与者交流的实验经常出现更好的合作。她举南加州地下水为例，一些流域设立管理机构，协商减抽并探索补水，结果因流域而异。共有资源能否长期维持，还取决于资源尺度、参与者能否协商，以及规则能否得到持续监督。",
+      "authority": true,
+      "marker": "Monitoring turns out to be a very important aspect"
+    }
+  ],
+  "cognition-confirmation": [
+    {
+      "title": "confirmation bias",
+      "author": "American Psychological Association",
+      "year": "2018",
+      "url": "https://dictionary.apa.org/confirmation-bias",
+      "excerpt": "确认偏误指已有预期会影响证据搜集。人可能主动寻找并突出支持既有看法的材料，同时轻视反例或根本没有寻找反例。这个词条界定的是证据搜集中的倾向。判断具体个案时，应比较当事人如何对待支持和反对证据，以及反例是否原本就有机会被看到。",
+      "authority": true,
+      "marker": "confirms preexisting expectations"
+    },
+    {
+      "title": "7.3 Problem Solving",
+      "author": "Rose M. Spielman, William J. Jenkins, Marilyn D. Lovett",
+      "year": "2020",
+      "url": "https://openstax.org/books/psychology-2e/pages/7-3-problem-solving",
+      "excerpt": "教材举例说，如果学生预先认为某位老师不友善，便容易留意他粗鲁的时候，同时忽略日常愉快的互动。这里的偏差发生在接触证据之后的注意取舍。例子用于阐释一种机制，评价具体的人仍需比较同一时期、类似情境下的正反行为记录。",
+      "authority": true,
+      "marker": "ignoring the countless pleasant interactions"
+    }
+  ],
+  "statistics-regression": [
+    {
+      "title": "Errors in Regression",
+      "author": "Philip B. Stark",
+      "year": "无明确日期",
+      "url": "https://www.stat.berkeley.edu/~stark/SticiGui/Text/regressionErrors.htm",
+      "excerpt": "在两次测量正相关、但相关系数小于一的典型椭圆散点图中，第一次明显高于平均的一组，第二次的组平均往往仍偏高，只是以标准差计更靠近平均。飞行训练的例子说明，筛出第一次的极端表现之后，想判断褒贬的作用还须建立可比的对照。",
+      "authority": true,
+      "marker": "regression effect or regression towards the mean"
+    },
+    {
+      "title": "Regression to the mean [stats]",
+      "author": "Sean Trott",
+      "year": "2021",
+      "url": "https://seantrott.github.io/regression-to-the-mean/",
+      "excerpt": "文章用棒球、考试和飞行落地说明，测量结果既含稳定水平，也含每次波动。若单独观察首次选中的极端表现，第二次往往更接近总体平均。作者建议在同样偏低的人群中，随机组成干预组与对照组，再比较两组的变化，以估计干预的额外贡献。",
+      "authority": true,
+      "marker": "extreme scores have a way of regressing"
+    }
+  ],
+  "decision-bayes": [
+    {
+      "title": "Bayes’ Theorem",
+      "author": "James Joyce",
+      "year": "2003",
+      "url": "https://plato.stanford.edu/entries/bayes-theorem/",
+      "excerpt": "贝叶斯更新可以写成后验胜算等于先验胜算乘似然比。证据力度取决于它在假设成立和不成立时出现的相对概率。两边一样常见时，胜算保持原样。实际应用的可信度还依赖候选假设、先验与似然设定，公式给出这些输入下的条件结论。",
+      "authority": true,
+      "marker": "ratio of its probability to the probability of its negation"
+    },
+    {
+      "title": "Bayes' rule",
+      "author": "Marco Taboga",
+      "year": "2021",
+      "url": "https://www.statlect.com/fundamentals-of-probability/Bayes-rule",
+      "excerpt": "教材用工厂的缺陷检测机器人演示逆向推断。要算报警后抽中缺陷品的概率，既要知道机器人对缺陷品的检出率，也要知道对良品的误报率和批次的缺陷比例。即使检出率很高，当缺陷本来很少时，误报也能在全部报警中占很大一部分。",
+      "authority": true,
+      "marker": "if an item is defective"
+    }
+  ],
+  "time-fold-paper": [
+    {
+      "title": "The exponential",
+      "author": "Oliver Knill",
+      "year": "2011",
+      "url": "https://people.math.harvard.edu/~knill/teaching/math1a_2011/exhibits/exponential/index.html",
+      "excerpt": "哈佛微积分课程用初始厚度零点一毫米的纸演示倍增。假设每折一次，叠层厚度都精确翻倍，折十次约十厘米，四十二次约四十四万公里，超过地月平均距离。这里是在计算理想叠层的厚度。真实纸张还受可用长度、实际折弯半径和材料厚度约束。",
+      "authority": true,
+      "marker": "After folding 42 times"
+    },
+    {
+      "title": "How many times can you actually fold a piece of paper? Student busts myth",
+      "author": "Vicki Newman",
+      "year": "2025",
+      "url": "https://www.guinnessworldrecords.com/news/2025/10/how-many-times-can-you-actually-fold-a-piece-of-paper-student-busts-myth",
+      "excerpt": "报道记录了 Britney Gallivan 使用约一千二百米长的薄纸，连续对折十二次的过程。她先计算折弯需要的额外长度，再寻找符合条件的材料和场地。这个记录表明实际可折次数随纸的厚度、长度和折叠方式变化。理论上的叠层高度需要与材料可折性分开判断。",
+      "authority": true,
+      "marker": "long and thin enough to work"
+    }
+  ],
+  "evolution-convergence": [
+    {
+      "title": "Opening the “Black Box”: The Genetic and Biochemical Basis of Eye Evolution",
+      "author": "Todd H. Oakley, M. Sabrina Pankey",
+      "year": "2008",
+      "url": "https://link.springer.com/article/10.1007/s12052-008-0090-3",
+      "excerpt": "论文讨论了鱿鱼眼与脊椎动物眼外形相近的趋同例子。作者把软体动物的眼结构放回系统发育树，发现部分带晶状体的眼很可能各自演化。现生物种的眼可以用来展示中间结构的功能。要重建真实的祖先顺序，还需利用谱系关系和多个层次的证据。",
+      "authority": true,
+      "marker": "similarity to vertebrate eyes"
+    },
+    {
+      "title": "Convergent evolution explained with 13 examples",
+      "author": "Holly Chetan-Welsh, Lisa Hendry",
+      "year": "无明确日期",
+      "url": "https://www.nhm.ac.uk/discover/convergent-evolution.html",
+      "excerpt": "伦敦自然历史博物馆用鸟和蝙蝠的飞行解释趋同。不同谱系可以独立演化出相似能力，而支撑这种能力的结构、历史与遗传变化会有差异。研究具体的相似处，需要先明确比较的是功能、器官结构还是分子机制，再结合谱系资料判定是否独立出现。",
+      "authority": true,
+      "marker": "independently evolved those similarities"
+    }
+  ]
+}

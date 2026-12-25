@@ -4,6 +4,16 @@
 
 仓库维护版本 `0.6.0`（[VERSION](./VERSION)）。AndroidEasyRules 使用其独立版本号。
 
+## 个人 AI 知识库与 Windows 阅读助手
+
+[personal-ai-knowledge 1.1.0](skills/personal-ai-knowledge/SKILL.md) 管理这台电脑上的对话采集、Obsidian 知识库、每日内容和加密备份。[个人知识助手 1.0.2](https://github.com/ahiwey/personal-ai-assistant) 是独立维护的 Windows 托盘程序，负责提醒、阅读和已读标记，使用同一份发布记录。提前生成和每天的本机计划共用一套去重规则。
+
+1. 按[使用指南](skills/personal-ai-knowledge/references/使用指南.md)安装 Skill。选择它并输入「应用」，核对已有配置，补齐缺失的程序和当前 Windows 用户的快捷方式。第一次安装助手需要私有项目读取权限或匹配的离线源码。
+2. 双击桌面「今日阅读」打开文章。左键点托盘图标查看今天、历史和任务。也可以选择 Skill 输入「打开」「历史」「任务」。
+3. 在面板点「提前生成」，或选择 Skill 输入「文章」「图片」「视频」。同日已有内容时复用。切换 Codex 账号不影响本机阅读，新生成需要可用的 Codex 登录。
+
+本分支仅提供 Skill 代码、模板和安装校验信息。助手源代码保存在独立私有仓库。个人对话、阅读状态、登录凭据与备份密钥都不应提交到代码仓库。
+
 ## 版本记录
 
 ### 0.6.0 — 2026-12-22

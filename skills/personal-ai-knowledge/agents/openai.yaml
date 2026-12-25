@@ -1,0 +1,4 @@
+interface:
+  display_name: "个人 AI 知识库"
+  short_description: "关联本机知识库和托盘阅读助手，管理每日文章、媒体及备份"
+  default_prompt: "使用 $personal-ai-knowledge 应用，检查并关联我已有的本机知识库。"

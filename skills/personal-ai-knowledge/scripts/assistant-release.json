@@ -1,0 +1,13 @@
+{
+  "commit": "9a3dac5edd5669c832fcba629208c84df3c31d30",
+  "files": {
+    "Actions.cs": "38b012fe177d05ab1ab4918110516b6e0d2f10a47053d6e6886d1bb905391e10",
+    "app.ico": "cd1ba8cc8cdcf04db15f26f70209578b8452ce8c2b302d10e5c67aa73c5bc5f3",
+    "app.manifest": "6ceaadcc9023bd58c48967b44beb181fccd54f69d43a9c08e64f6d39576f6542",
+    "Design.cs": "8d3e4be5337effa315669df6fcbb2bb999c258d3f6d5fa5dd0eb010bd497c819",
+    "Library.cs": "d683706f5a5f03020dc63274867a8ee8de8f87ef7b98517bb78c82a1681f410d",
+    "Program.cs": "926b6cce31af64ffaa3d9f387d29fb8783a7a1a964dcd56a1333e435cd360584",
+    "Views.cs": "97485538844beb1fb178791f8e8a71b44c85e8e5a079919ccfcf0632cd5914e3"
+  },
+  "version": "1.0.2"
+}

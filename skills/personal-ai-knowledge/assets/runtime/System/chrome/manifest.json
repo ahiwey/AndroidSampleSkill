@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "个人 AI 对话归档",
+  "version": "1.0.1",
+  "description": "手动确认后，将本人选定或粘贴的 AI 对话写入本机归档。",
+  "minimum_chrome_version": "99",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAz8c+UZlELOe4sf0j5IxtZERY2sweoPQGT8XEGkH3LLwfy76FyHGilhJPiF2REuHehvKNo05xTInObJuX1g370I9nzQXR6Niji81Ohxmn9nyqBjR+sP9ITZziOTNwfnAWL/OcfG+rRHN6ZwkusXQWSr1GSdaA3w87J6SYD4Mc17wK/HdbjaihO2+TKJLVeeiA2WuaWq7UfkQTsXnAzQt3WHLT7vg5LKu2UMst4dOduSFE6pkbd4cA2Qmk8QatNJwBeqcjp2JSGYZ5p8AEFAIEppre1hBi8nae4MMY7w+tJ/N73Tt+W9z5HEPeM6N19SbdTY2ka4RByjweLfFTKsmFqQIDAQAB",
+  "permissions": ["contextMenus", "nativeMessaging"],
+  "action": {
+    "default_title": "保存本人 AI 对话",
+    "default_popup": "save.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+  }
+}

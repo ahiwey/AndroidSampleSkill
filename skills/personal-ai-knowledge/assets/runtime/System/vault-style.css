@@ -1,0 +1,21 @@
+/* Narrow reading width and readable evidence identifiers. Only for this vault. */
+.personalai {
+  --file-line-width: 810px;
+  --h1-size: 1.94em;
+  --h2-size: 1.27em;
+  --h3-size: 1.08em;
+  --h1-weight: 700;
+  --line-height-normal: 1.78;
+  --p-spacing: .95rem;
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --callout-radius: 12px;
+  --list-spacing: .32em;
+}
+.personalai h1 { letter-spacing: .02em; margin-bottom: .65em; }
+.personalai h2 { border-top: 1px solid var(--background-modifier-border); padding-top: 1.12em; }
+.personalai.markdown-rendered code { white-space: normal; word-break: break-all; font-size: .80em; }
+.personalai .callout { padding: 1.1em 1.35em; }
+.personalai .callout[data-callout="abstract"] { --callout-color: 29, 143, 125; }
+.personalai .callout[data-callout="note"] { --callout-color: 70, 121, 175; }
+.personalai a.internal-link:hover { text-decoration-thickness: 1px; }

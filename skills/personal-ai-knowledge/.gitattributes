@@ -1,0 +1,2 @@
+* text=auto eol=lf
+assets/runtime/System/packages/qwen3-8b.json -text

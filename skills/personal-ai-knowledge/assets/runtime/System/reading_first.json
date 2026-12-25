@@ -1,0 +1,24 @@
+{
+  "statistics-simpson": [
+    {
+      "title": "Simpson’s Paradox",
+      "author": "Jan Sprenger、Naftali Weinberger",
+      "year": "2026 年修订",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "url": "https://plato.stanford.edu/entries/paradox-simpson/",
+      "excerpt": "合并后的成功率是各组成功率按组内人数占比所作的加权平均。比较双方的组别构成不同，方向可能逆转。应该用哪个比较口径，取决于要回答的问题以及因果关系，分组并非总能纠偏。",
+      "marker": "weighted average",
+      "authority": true
+    },
+    {
+      "title": "Simpson's paradox in psychological science: a practical guide",
+      "author": "Rogier A. Kievit、Willem E. Frankenhuis、Lourens J. Waldorp、Denny Borsboom",
+      "year": "2013",
+      "publisher": "Frontiers in Psychology",
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2013.00513/full",
+      "excerpt": "作者用两所研究生院的虚构录取数字说明，分开看每所学校，女性录取比例都更高，汇总后男性录取比例反而更高。男女申请者在两所录取难度不同的学校间分布不一样。作者提醒，聚合层面与子群层面的结论不宜直接互推。",
+      "marker": "admission proportions",
+      "authority": true
+    }
+  ]
+}

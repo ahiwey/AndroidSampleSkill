@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>保存本人 AI 对话</title>
+  <link rel="stylesheet" href="save.css">
+  <script type="module" src="save.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <h1>保存本人 AI 对话</h1>
+        <p>每次保存一条自己的提问或对应回答。</p>
+      </div>
+    </header>
+    <form id="save-form" autocomplete="off" novalidate>
+      <fieldset id="fields" disabled>
+        <div class="row">
+          <div class="field">
+            <label for="source">对话来源</label>
+            <select id="source" required>
+              <option value="">请选择</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="role">角色</label>
+            <select id="role" required>
+              <option value="">请选择</option>
+              <option value="user">我的提问</option>
+              <option value="assistant">AI 的回答</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="text" id="text-label">对话正文</label>
+          <textarea id="text" rows="5" placeholder="手动粘贴一条提问或回答" required spellcheck="false" autocomplete="off"></textarea>
+        </div>
+        <div class="field">
+          <label for="original-time">原始时间 <span>（本机时区）</span></label>
+          <input id="original-time" type="datetime-local" aria-describedby="original-time-note" required>
+          <p class="hint" id="original-time-note">默认是现在。补录历史内容时，请填写当时的日期和时间。</p>
+        </div>
+        <label class="attestation">
+          <input id="confirmed" type="checkbox" required>
+          <span>我确认这段内容属于我自己的对话，且原始时间正确。</span>
+        </label>
+        <button type="submit" id="save">保存到本机</button>
+      </fieldset>
+      <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <button type="button" id="check" title="仅发送来源标记，用虚构内容验证临时库，不发送选区">测试本机写入（不保存选区）</button>
+    </form>
+  </main>
+</body>
+</html>
